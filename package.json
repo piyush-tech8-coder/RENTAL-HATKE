@@ -1,14 +1,19 @@
 {
-  "name": "rental-hatke-tmp",
+  "name": "rental-hatke",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "import:catalog": "node --env-file=.env.local scripts/import-catalog.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.1.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.kilo
+.env.local
+*.zip
+dev-server.log
+dev-server.err
+tsconfig.tsbuildinfo
+supabase/.temp

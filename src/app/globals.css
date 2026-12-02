@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
+/* Rental Hatke — joyful palette: warm cream paper, grape ink, coral action, sunny accents. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff8ee;
+  --foreground: #241b4b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: #241b4b;
+  --color-ink-soft: #5e5683;
+  --color-ink-mute: #a59fc4;
+  --color-cream: #fff8ee;
+  --color-soft: #fff1de;
+  --color-line: #f0e1cf;
+  --color-brand: #e8441a;
+  --color-brand-hover: #c93510;
+  --color-grape: #6d4aff;
+  --color-sun: #ffc633;
+  --color-mint: #19c3a0;
+  --color-sky: #3ba9ff;
+  --color-blush: #ff7ab6;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Soft colour blobs behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 28rem at 8% -8%, rgba(255, 198, 51, 0.28), transparent 60%),
+    radial-gradient(36rem 26rem at 100% 4%, rgba(109, 74, 255, 0.16), transparent 60%),
+    radial-gradient(34rem 26rem at 92% 70%, rgba(25, 195, 160, 0.14), transparent 60%),
+    radial-gradient(30rem 22rem at 0% 88%, rgba(255, 122, 182, 0.16), transparent 60%);
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: #ffc633;
+  color: #241b4b;
+}
+
+:focus-visible {
+  outline: 3px solid #6d4aff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ---------- Playful building blocks ---------- */
+.gradient-text {
+  background: linear-gradient(100deg, #e8441a 0%, #ff7ab6 45%, #6d4aff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gradient {
+  background: linear-gradient(100deg, #e8441a, #ff7ab6);
+}
+
+.card-pop {
+  box-shadow: 0 1px 0 rgba(36, 27, 75, 0.04), 0 8px 24px -12px rgba(36, 27, 75, 0.18);
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.25s ease;
+}
+.card-pop:hover {
+  transform: translateY(-4px) rotate(-0.4deg);
+  box-shadow: 0 2px 0 rgba(36, 27, 75, 0.04), 0 18px 36px -14px rgba(109, 74, 255, 0.35);
+}
+
+button:not(:disabled):active,
+a.press:active {
+  transform: scale(0.97);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-12px) rotate(calc(var(--r, 0deg) + 2deg)); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.4em) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+.float { animation: float 6s ease-in-out infinite; }
+.float-slow { animation: float 9s ease-in-out infinite; }
+.word-in { animation: word-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.wiggle-hover:hover { animation: wiggle 0.5s ease; }
+
+.reveal { opacity: 0; transform: translateY(18px); }
+.reveal.is-visible { animation: fade-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
 }

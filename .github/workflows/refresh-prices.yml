@@ -1,0 +1,41 @@
+name: Refresh Rental Price Snapshots
+
+on:
+  schedule:
+    # Runs every 6 hours at minute 0 (UTC)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run adapter checks without writing new rows to price_snapshots"
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Verify required repository secrets
+        run: |
+          if [ -z "${{ secrets.SITE_URL }}" ] || [ -z "${{ secrets.CRON_SECRET }}" ]; then
+            echo "Error: Set SITE_URL and CRON_SECRET in GitHub Repository -> Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Trigger /api/cron/refresh
+        run: |
+          BASE_URL="${{ secrets.SITE_URL }}"
+          BASE_URL="${BASE_URL%/}"
+          DRY_RUN="${{ inputs.dry_run }}"
+          ENDPOINT="${BASE_URL}/api/cron/refresh"
+          if [ "$DRY_RUN" = "true" ]; then
+            ENDPOINT="${ENDPOINT}?dryRun=1"
+          fi
+
+          curl --fail-with-body --silent --show-error \
+            -X POST "$ENDPOINT" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json"
