@@ -3,9 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { ArrowRight, ExternalLink, MapPin, TicketPercent } from "lucide-react";
-import { RidePlanner } from "@/components/guide/RidePlanner";
 import { getSelectedCity } from "@/lib/city-server";
-import { RIDE_DISTANCES } from "@/lib/data/kolhapur-places";
 import { GuideImage } from "@/components/guide/GuideImage";
 import { ShopDiscountCard } from "@/components/guide/ShopDiscountCard";
 import {
@@ -123,10 +121,6 @@ async function GuideContent({ searchParams }: GuidePageProps) {
     getPlaces(city.slug),
     getShopsWithOffers(city.slug),
   ]);
-  const stops = places
-    .filter((p) => RIDE_DISTANCES[p.slug])
-    .map((p) => ({ name: p.name, km: RIDE_DISTANCES[p.slug] }));
-
   const visiblePlaces =
     activeType === "all"
       ? places
@@ -205,7 +199,13 @@ async function GuideContent({ searchParams }: GuidePageProps) {
         ))}
       </div>
 
-      {stops.length > 0 && <RidePlanner key={city.slug} stops={stops} />}
+      <Link href="/ride" className="flex items-center justify-between gap-4 rounded-xl bg-neutral-900 p-6 text-white">
+        <span>
+          <span className="block text-xl font-semibold">Plan a squad ride</span>
+          <span className="mt-1 block text-sm text-neutral-300">Pick a place, split the cost, share it on WhatsApp.</span>
+        </span>
+        <ArrowRight className="h-5 w-5 shrink-0" />
+      </Link>
 
       {/* Partner Shops Offering Student Discounts */}
       <section className="space-y-4 border-t border-line pt-10">

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { ArrowRight, BadgeCheck, Building2, Clock, Receipt, Tent } from "lucide-react";
 import { BikeHero3D } from "@/components/home/BikeHero3D";
 import { getSelectedCity } from "@/lib/city-server";
+import { DESTINATIONS } from "@/lib/rides";
 import { ComparisonCard } from "@/components/search/ComparisonCard";
 import { SearchBar } from "@/components/search/SearchBar";
 import { getCatalogMeta, searchComparisons } from "@/lib/data/rentals";
@@ -64,6 +65,32 @@ async function BikeDeals() {
   );
 }
 
+async function WhereTo() {
+  const city = await getSelectedCity();
+  const places = DESTINATIONS[city.slug] ?? [];
+  if (places.length === 0) return null;
+  return (
+    <section className="space-y-4">
+      <div>
+        <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">Where to this weekend?</h2>
+        <p className="mt-1 text-sm text-neutral-500">Pick a spot, split the cost, send it to the group.</p>
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {places.map((d) => (
+          <Link key={d.slug} href={`/ride?city=${city.slug}&to=${d.slug}`} className="group rounded-xl border border-neutral-200 bg-white p-4 transition hover:border-neutral-900">
+            <span className="block text-3xl font-semibold text-neutral-900">{d.km}<span className="text-sm font-medium text-neutral-500"> km</span></span>
+            <span className="mt-3 flex items-center justify-between gap-2 text-sm font-semibold text-neutral-900">
+              {d.name}
+              <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-0.5" />
+            </span>
+            <span className="mt-1 block text-xs text-neutral-500">{d.note}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl space-y-16 px-4 py-10 sm:space-y-20 sm:px-6 sm:py-16">
@@ -108,6 +135,10 @@ export default function HomePage() {
           <HeroSearch />
         </Suspense>
       </section>
+
+      <Suspense fallback={<div className="h-40 animate-pulse rounded-lg bg-neutral-100" />}>
+        <WhereTo />
+      </Suspense>
 
       {/* Deals */}
       <Suspense fallback={<div className="h-48 animate-pulse rounded-lg bg-neutral-100" />}>
