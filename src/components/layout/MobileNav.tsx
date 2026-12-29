@@ -21,7 +21,7 @@ export function MobileNav() {
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 shadow-[0_-8px_24px_-12px_rgba(36,27,75,0.25)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 shadow-[0_-8px_24px_-12px_rgba(26,22,46,0.15)] backdrop-blur md:hidden"
     >
       <ul className="grid grid-cols-5">
         {MOBILE_TABS.map(({ href, label, icon: Icon }) => {
@@ -35,10 +35,10 @@ export function MobileNav() {
               <Link
                 href={href}
                 className={`flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium transition-colors ${
-                  isActive ? "text-grape" : "text-ink-soft hover:text-brand"
+                  isActive ? "text-brand" : "text-ink-soft hover:text-brand"
                 }`}
               >
-                <span className={`flex h-8 w-12 items-center justify-center rounded-full transition ${isActive ? "bg-grape/15" : ""}`}>
+                <span className={`flex h-8 w-12 items-center justify-center rounded-full transition ${isActive ? "bg-brand/10" : ""}`}>
                   <Icon className={`h-5 w-5 ${isActive ? "stroke-[2.25]" : ""}`} />
                 </span>
                 <span>{label}</span>

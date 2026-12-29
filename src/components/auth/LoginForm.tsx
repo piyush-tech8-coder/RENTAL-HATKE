@@ -125,9 +125,9 @@ export function LoginForm({
   }
 
   return (
-    <div className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+    <div className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
       {!supabaseReady && (
-        <div className="flex items-start gap-3 rounded-2xl border border-line bg-soft p-4 text-xs text-ink">
+        <div className="flex items-start gap-3 rounded-lg border border-line bg-soft p-4 text-xs text-ink">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-ink-soft" />
           <div className="space-y-1">
             <p className="font-semibold">Supabase Auth Not Connected Yet</p>
@@ -142,7 +142,7 @@ export function LoginForm({
       )}
 
       {/* Auth Mode Switcher */}
-      <div className="grid grid-cols-3 gap-1 rounded-2xl bg-soft p-1 text-xs font-semibold">
+      <div className="grid grid-cols-3 gap-1 rounded-lg bg-soft p-1 text-xs font-semibold">
         <button
           type="button"
           onClick={() => {
@@ -150,7 +150,7 @@ export function LoginForm({
             setErrorMsg(null);
             setSuccessMsg(null);
           }}
-          className={`rounded-2xl py-2 transition ${
+          className={`rounded-lg py-2 transition ${
             mode === "signin"
               ? "bg-white text-ink "
               : "text-ink-soft hover:text-brand"
@@ -165,7 +165,7 @@ export function LoginForm({
             setErrorMsg(null);
             setSuccessMsg(null);
           }}
-          className={`rounded-2xl py-2 transition ${
+          className={`rounded-lg py-2 transition ${
             mode === "signup"
               ? "bg-white text-ink "
               : "text-ink-soft hover:text-brand"
@@ -180,7 +180,7 @@ export function LoginForm({
             setErrorMsg(null);
             setSuccessMsg(null);
           }}
-          className={`rounded-2xl py-2 transition ${
+          className={`rounded-lg py-2 transition ${
             mode === "magic"
               ? "bg-white text-ink "
               : "text-ink-soft hover:text-brand"
@@ -204,7 +204,7 @@ export function LoginForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@college.edu or you@example.com"
-            className="w-full rounded-2xl border border-line px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none disabled:bg-soft"
+            className="w-full rounded-lg border border-line px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none disabled:bg-soft"
           />
         </label>
 
@@ -225,19 +225,19 @@ export function LoginForm({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 6 characters"
-              className="w-full rounded-2xl border border-line px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none disabled:bg-soft"
+              className="w-full rounded-lg border border-line px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none disabled:bg-soft"
             />
           </label>
         )}
 
         {errorMsg && (
-          <div className="rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800">
+          <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-800">
             {errorMsg}
           </div>
         )}
 
         {successMsg && (
-          <div className="flex items-start gap-2 rounded-2xl border border-line bg-soft px-3.5 py-3 text-xs font-medium text-ink">
+          <div className="flex items-start gap-2 rounded-lg border border-line bg-soft px-3.5 py-3 text-xs font-medium text-ink">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
             <span>{successMsg}</span>
           </div>
@@ -246,7 +246,7 @@ export function LoginForm({
         <button
           type="submit"
           disabled={!supabaseReady || loading}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink disabled:opacity-50"
         >
           {mode === "magic" ? (
             <>

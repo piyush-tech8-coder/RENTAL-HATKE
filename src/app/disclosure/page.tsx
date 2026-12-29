@@ -11,7 +11,7 @@ export default function DisclosurePage() {
   return (
     <div className="mx-auto max-w-3xl space-y-10 px-4 py-12 sm:px-6 sm:py-16">
       <header className="space-y-4 text-center">
-        <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-soft text-emerald-700">
+        <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-lg bg-soft text-emerald-700">
           <ShieldCheck className="h-8 w-8" />
         </div>
         <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -22,7 +22,7 @@ export default function DisclosurePage() {
         </p>
       </header>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="flex items-center gap-2 text-xl font-semibold text-ink">
           <FileText className="h-5 w-5 text-emerald-700" />
           How We Make Money
@@ -40,7 +40,7 @@ export default function DisclosurePage() {
         </div>
       </section>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="flex items-center gap-2 text-xl font-semibold text-ink">
           <LinkIcon className="h-5 w-5 text-emerald-700" />
           How Affiliate Links Work
@@ -63,7 +63,7 @@ export default function DisclosurePage() {
         </div>
       </section>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="flex items-center gap-2 text-xl font-semibold text-ink">
           <ShieldCheck className="h-5 w-5 text-emerald-700" />
           What This Does NOT Affect
@@ -95,7 +95,7 @@ export default function DisclosurePage() {
         </ul>
       </section>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="text-xl font-semibold text-ink">Current Partners</h2>
         <p className="mt-3 text-ink-soft">
           As of this writing, our Pune MVP includes these verified providers:

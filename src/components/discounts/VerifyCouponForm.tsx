@@ -103,7 +103,7 @@ export function VerifyCouponForm({
           e.preventDefault();
           void submitVerification("redeem");
         }}
-        className="space-y-5 rounded-2xl border border-line bg-white p-5 sm:p-6"
+        className="space-y-5 rounded-lg border border-line bg-white p-5 sm:p-6"
       >
         <div className="grid gap-4 sm:grid-cols-2">
           {/* Shop Selector */}
@@ -116,7 +116,7 @@ export function VerifyCouponForm({
               value={shopId}
               onChange={(e) => setShopId(e.target.value)}
               required
-              className="w-full rounded-2xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none"
+              className="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none"
             >
               {shops.map((shop) => (
                 <option key={shop.id} value={shop.id}>
@@ -138,7 +138,7 @@ export function VerifyCouponForm({
               onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
               placeholder="e.g. RHFC20-A7K9P2"
               required
-              className="w-full rounded-2xl border border-line px-3.5 py-2.5 font-mono text-sm text-ink focus:border-brand focus:outline-none"
+              className="w-full rounded-lg border border-line px-3.5 py-2.5 font-mono text-sm text-ink focus:border-brand focus:outline-none"
             />
           </label>
 
@@ -155,12 +155,12 @@ export function VerifyCouponForm({
               onChange={(e) => setPin(e.target.value)}
               placeholder="Enter 4-digit shop PIN"
               required
-              className="w-full rounded-2xl border border-line px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none"
+              className="w-full rounded-lg border border-line px-3.5 py-2.5 text-sm text-ink focus:border-brand focus:outline-none"
             />
           </label>
         </div>
 
-        <p className="rounded-2xl bg-soft px-3.5 py-2.5 text-xs text-ink-soft">
+        <p className="rounded-lg bg-soft px-3.5 py-2.5 text-xs text-ink-soft">
           {dataSource === "preview"
             ? "Offline Preview Mode: Demo PIN for seeded Pune shops is 1234. Use any Demo code generated on /discounts."
             : "Live DB Mode: Seeded Pune partner shops use demo PIN 1234 unless updated in Supabase."}
@@ -171,7 +171,7 @@ export function VerifyCouponForm({
             type="button"
             disabled={loadingAction !== null || !couponCode.trim() || !pin.trim()}
             onClick={() => void submitVerification("check")}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-soft disabled:opacity-50"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-soft disabled:opacity-50"
           >
             <SearchCheck className="h-4 w-4" />
             <span>
@@ -182,7 +182,7 @@ export function VerifyCouponForm({
           <button
             type="submit"
             disabled={loadingAction !== null || !couponCode.trim() || !pin.trim()}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink disabled:opacity-50"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink disabled:opacity-50"
           >
             <ShieldCheck className="h-4 w-4" />
             <span>
@@ -198,7 +198,7 @@ export function VerifyCouponForm({
       {result && (
         <div
           role="status"
-          className={`rounded-2xl border p-5 ${
+          className={`rounded-lg border p-5 ${
             result.ok
               ? "border-line bg-soft text-ink"
               : "border-rose-300 bg-rose-50/80 text-rose-950"
@@ -216,10 +216,10 @@ export function VerifyCouponForm({
               </p>
               {result.redemption && (
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                  <span className="rounded-xl bg-white px-2.5 py-1 font-mono font-semibold ring-1 ring-line">
+                  <span className="rounded-lg bg-white px-2.5 py-1 font-mono font-semibold ring-1 ring-line">
                     {result.redemption.couponCode}
                   </span>
-                  <span className="rounded-xl bg-white px-2.5 py-1 font-semibold ring-1 ring-line">
+                  <span className="rounded-lg bg-white px-2.5 py-1 font-semibold ring-1 ring-line">
                     {result.redemption.discountLabel} ·{" "}
                     {result.redemption.offerTitle}
                   </span>
@@ -235,7 +235,7 @@ export function VerifyCouponForm({
 
       {/* Recent Redemptions in Current Shift */}
       {history.length > 0 && (
-        <section className="space-y-3 rounded-2xl border border-line bg-white p-5">
+        <section className="space-y-3 rounded-lg border border-line bg-white p-5">
           <h2 className="text-sm font-semibold text-ink">
             Redeemed in This Session
           </h2>

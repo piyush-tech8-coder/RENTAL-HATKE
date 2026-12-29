@@ -119,7 +119,7 @@ export function DiscountsClient({
     <div className="space-y-8">
       {/* Student Session / Preview Banner */}
       {user ? (
-        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-soft px-5 py-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 rounded-lg border border-line bg-soft px-5 py-4 sm:flex-row sm:items-center">
           <div className="space-y-0.5 text-sm">
             <p className="font-semibold text-ink">
               Signed in as {user.email ?? "Student"}
@@ -132,14 +132,14 @@ export function DiscountsClient({
           </div>
           <Link
             href="/discounts/verify"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-2xl bg-white px-4 py-2 text-xs font-semibold text-emerald-700 ring-1 ring-line hover:bg-soft"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-emerald-700 ring-1 ring-line hover:bg-soft"
           >
             <ShieldCheck className="h-4 w-4" />
             <span>Shop Partner Check</span>
           </Link>
         </div>
       ) : (
-        <div className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-soft px-5 py-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-lg border border-line bg-soft px-5 py-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-ink-soft" />
             <div className="space-y-1 text-xs text-ink sm:text-sm">
@@ -159,14 +159,14 @@ export function DiscountsClient({
           <div className="flex shrink-0 flex-wrap items-center gap-2">
             <Link
               href="/auth/login"
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-brand px-3.5 py-2 text-xs font-semibold text-white hover:bg-ink"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-white hover:bg-ink"
             >
               <LogIn className="h-3.5 w-3.5" />
               <span>Student Sign In</span>
             </Link>
             <Link
               href="/discounts/verify"
-              className="inline-flex items-center gap-1.5 rounded-2xl bg-white px-3.5 py-2 text-xs font-semibold text-ink ring-1 ring-line hover:bg-soft"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-xs font-semibold text-ink ring-1 ring-line hover:bg-soft"
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Shop Check</span>
@@ -176,7 +176,7 @@ export function DiscountsClient({
       )}
 
       {errorMsg && (
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">
+        <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">
           {errorMsg}
         </div>
       )}
@@ -189,7 +189,7 @@ export function DiscountsClient({
           return (
             <article
               key={shop.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white"
+              className="flex flex-col overflow-hidden rounded-lg border border-line bg-white"
             >
               <GuideImage
                 src={shop.image_url}
@@ -202,7 +202,7 @@ export function DiscountsClient({
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="rounded-xl bg-soft px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
+                    <span className="rounded-lg bg-soft px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
                       {shop.shop_type}
                     </span>
                     <h2 className="mt-1 text-lg font-semibold text-ink">
@@ -218,7 +218,7 @@ export function DiscountsClient({
                     href={shop.map_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1 rounded-2xl border border-line bg-soft px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-soft"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-line bg-soft px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-soft"
                   >
                     <span>Maps</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -237,7 +237,7 @@ export function DiscountsClient({
                     return (
                       <div
                         key={offer.id}
-                        className="rounded-2xl border border-line bg-soft p-4"
+                        className="rounded-lg border border-line bg-soft p-4"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-1.5 text-sm font-semibold text-ink">
@@ -274,7 +274,7 @@ export function DiscountsClient({
                             onClick={() =>
                               handleClaim(offer.id, shop.id, offer.code_prefix)
                             }
-                            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-ink disabled:opacity-60"
+                            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-ink disabled:opacity-60"
                           >
                             {user && dataSource === "supabase" ? (
                               <>

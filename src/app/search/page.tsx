@@ -94,8 +94,8 @@ async function SearchResultsContent({ searchParams }: SearchPageProps) {
 
       {/* Offline Preview Notice when Supabase keys/SQL aren't connected yet */}
       {dataSource === "preview" && (
-        <div className="flex items-start gap-2.5 rounded-2xl border border-line bg-soft px-4 py-3 text-xs text-ink">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-ink-soft" />
+        <div className="flex items-start gap-2.5 rounded-lg border border-neutral-200 bg-neutral-50 px-4 py-3 text-xs text-neutral-900">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-neutral-600" />
           <p>
             <strong>Offline preview mode:</strong> Showing built-in sample data
             matching the Phase 2 seed. Connect Supabase in <code>.env.local</code> and
@@ -107,10 +107,10 @@ async function SearchResultsContent({ searchParams }: SearchPageProps) {
       {/* Results Header */}
       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-xl font-semibold text-ink sm:text-2xl">
+          <h1 className="text-xl font-semibold text-neutral-900 sm:text-2xl">
             {activeCategoryName} in {activeCityName}
           </h1>
-          <p className="text-sm text-ink-soft">
+          <p className="text-sm text-neutral-600">
             Found <strong>{items.length}</strong> listing{items.length === 1 ? "" : "s"}
             {units > 1 ? ` · Calculated for ${units} days/nights` : ""}
             {q ? ` · Matching "${q}"` : ""}
@@ -126,12 +126,12 @@ async function SearchResultsContent({ searchParams }: SearchPageProps) {
 
         <div className="space-y-4 lg:col-span-9">
           {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-white px-6 py-14 text-center">
-              <SearchX className="mb-3 h-10 w-10 text-ink-mute" />
-              <h2 className="text-base font-semibold text-ink">
+            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-neutral-300 bg-white px-6 py-14 text-center">
+              <SearchX className="mb-3 h-10 w-10 text-neutral-400" />
+              <h2 className="text-base font-semibold text-neutral-900">
                 No rentals match those filters
               </h2>
-              <p className="mt-1 max-w-sm text-sm text-ink-soft">
+              <p className="mt-1 max-w-sm text-sm text-neutral-600">
                 Try increasing your max total price, allowing refundable deposits, or
                 clearing your search keyword.
               </p>
@@ -155,12 +155,12 @@ async function SearchResultsContent({ searchParams }: SearchPageProps) {
 function SearchSkeleton() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
-      <div className="h-32 animate-pulse rounded-2xl bg-line/70" />
+      <div className="h-32 animate-pulse rounded-lg bg-neutral-200/70" />
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="h-80 animate-pulse rounded-2xl bg-line/70 lg:col-span-3" />
+        <div className="h-80 animate-pulse rounded-lg bg-neutral-200/70 lg:col-span-3" />
         <div className="space-y-4 lg:col-span-9">
-          <div className="h-56 animate-pulse rounded-2xl bg-line/70" />
-          <div className="h-56 animate-pulse rounded-2xl bg-line/70" />
+          <div className="h-56 animate-pulse rounded-lg bg-neutral-200/70" />
+          <div className="h-56 animate-pulse rounded-lg bg-neutral-200/70" />
         </div>
       </div>
     </div>

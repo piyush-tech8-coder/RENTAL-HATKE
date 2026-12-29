@@ -10,28 +10,28 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Rental Hatke — Compare Rental Prices in Pune",
+    default: "Rental Hatke — Compare Bike & Rental Prices in India",
     template: "%s | Rental Hatke",
   },
   description:
-    "Compare total prices across hotels, homestays, bikes, scooters, and camping gear in Pune — plus local guides and student discounts.",
+    "Compare total prices for bike and scooter rentals, plus homestays and camping gear, across India, starting with Kolhapur and Pune. Local guides and student discounts too.",
   openGraph: {
     type: "website",
     locale: "en_IN",
     siteName: "Rental Hatke",
-    title: "Rental Hatke — Compare Rental Prices in Pune",
+    title: "Rental Hatke — Compare Bike & Rental Prices in India",
     description:
-      "Compare total prices across hotels, homestays, bikes, scooters, and camping gear in Pune — plus local guides and student discounts.",
+      "Compare total prices for bike and scooter rentals, plus homestays and camping gear, across India, starting with Kolhapur and Pune. Local guides and student discounts too.",
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col bg-white text-ink">
+      <body className="flex min-h-full flex-col bg-white text-neutral-900">
         <Suspense
           fallback={
-            <header className="sticky top-0 z-40 h-16 border-b border-line bg-white" />
+            <header className="sticky top-0 z-40 h-16 border-b border-neutral-200 bg-white" />
           }
         >
           <Header />

@@ -25,7 +25,7 @@ export default function PhotoGallery({
   return (
     <div className="space-y-3">
       <div
-        className="relative h-64 w-full overflow-hidden rounded-2xl border border-line bg-soft sm:h-80 md:h-96"
+        className="relative h-64 w-full overflow-hidden rounded-lg border border-line bg-soft sm:h-80 md:h-96"
         style={{ position: "relative" }}
       >
         <Image
@@ -71,7 +71,7 @@ export default function PhotoGallery({
               key={`${src}-${idx}`}
               type="button"
               onClick={() => setActive(idx)}
-              className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-2xl border-2 transition ${
+              className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition ${
                 idx === active
                   ? "border-brand ring-1 ring-brand"
                   : "border-line opacity-75 hover:opacity-100"

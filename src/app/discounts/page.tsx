@@ -40,7 +40,7 @@ async function DiscountsContent() {
           </span>
           <Link
             href="/discounts/verify"
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:bg-soft"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:bg-soft"
           >
             <ShieldCheck className="h-4 w-4 text-ink" />
             <span>Shop Owner Verify</span>
@@ -63,10 +63,10 @@ export default function DiscountsPage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-          <div className="h-12 w-72 animate-pulse rounded-2xl bg-line" />
+          <div className="h-12 w-72 animate-pulse rounded-lg bg-line" />
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="h-80 animate-pulse rounded-2xl bg-line" />
-            <div className="h-80 animate-pulse rounded-2xl bg-line" />
+            <div className="h-80 animate-pulse rounded-lg bg-line" />
+            <div className="h-80 animate-pulse rounded-lg bg-line" />
           </div>
         </div>
       }

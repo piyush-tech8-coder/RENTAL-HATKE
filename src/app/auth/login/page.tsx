@@ -3,14 +3,14 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Lock } from "lucide-react";
-import { LoginForm } from "@/components/auth/LoginForm";
+import { AuthPanel } from "@/components/auth/AuthPanel";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Sign In",
   description:
-    "Sign in to Rental Hatke with Supabase email login to save Pune rentals, set price alerts, and claim student discount QR passes.",
+    "Sign in to Rental Hatke with your mobile number (OTP) or email to save rentals, set price alerts, and claim student discount QR passes.",
 };
 
 type LoginPageProps = {
@@ -60,19 +60,19 @@ async function LoginContent({ searchParams }: LoginPageProps) {
   return (
     <div className="mx-auto max-w-md space-y-6 px-4 py-10 sm:px-6 sm:py-14">
       <div className="space-y-2 text-center">
-        <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-line bg-soft px-3 py-1 text-xs font-semibold text-ink">
+        <div className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-neutral-100 px-3 py-1 text-xs font-semibold text-neutral-900">
           <Lock className="h-3.5 w-3.5" />
-          Supabase Auth + RLS
+          Secure OTP login
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">
           Sign in to Rental Hatke
         </h1>
-        <p className="text-sm text-ink-soft">
+        <p className="text-sm text-neutral-600">
           Save listings, get target-price alerts, and claim student QR passes.
         </p>
       </div>
 
-      <LoginForm
+      <AuthPanel
         supabaseReady={supabaseReady}
         nextPath={nextPath}
         initialError={initialError}
@@ -86,8 +86,8 @@ export default function LoginPage({ searchParams }: LoginPageProps) {
     <Suspense
       fallback={
         <div className="mx-auto max-w-md space-y-4 px-4 py-12">
-          <div className="h-10 animate-pulse rounded-2xl bg-line" />
-          <div className="h-72 animate-pulse rounded-2xl bg-line" />
+          <div className="h-10 animate-pulse rounded-lg bg-neutral-200" />
+          <div className="h-72 animate-pulse rounded-lg bg-neutral-200" />
         </div>
       }
     >

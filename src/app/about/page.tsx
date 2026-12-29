@@ -11,7 +11,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-10 px-4 py-12 sm:px-6 sm:py-16">
       <header className="space-y-4 text-center">
-        <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-soft text-ink">
+        <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-lg bg-soft text-ink">
           <Building2 className="h-8 w-8" />
         </div>
         <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -22,7 +22,7 @@ export default function AboutPage() {
         </p>
       </header>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="text-xl font-semibold text-ink">The Problem</h2>
         <p className="mt-3 text-ink-soft">
           Renting in Pune — whether it&apos;s a hotel room, a scooter for the weekend, or camping gear for a trek —
@@ -31,7 +31,7 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="flex items-center gap-2 text-xl font-semibold text-ink">
           <Target className="h-5 w-5 text-ink" />
           Our Approach
@@ -76,7 +76,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="text-xl font-semibold text-ink">Trust & Transparency</h2>
         <ul className="mt-4 space-y-3 text-sm text-ink-soft">
           <li className="flex items-start gap-2">

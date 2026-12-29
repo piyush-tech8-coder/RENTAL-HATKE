@@ -53,21 +53,21 @@ export function SearchBar({
   return (
     <form
       onSubmit={handleSubmit}
-      className={`rounded-[25px] bg-white ${
+      className={`rounded-lg border border-neutral-200 bg-white ${
         compact ? "p-3 sm:p-4" : "p-4 sm:p-6"
       }`}
     >
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
         {/* City */}
         <label className="flex flex-col gap-1 lg:col-span-2">
-          <span className="flex items-center gap-1 text-xs font-semibold text-ink-soft">
-            <MapPin className="h-3.5 w-3.5 text-ink" />
+          <span className="flex items-center gap-1 text-xs font-semibold text-neutral-600">
+            <MapPin className="h-3.5 w-3.5 text-neutral-900" />
             City
           </span>
           <select
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            className="h-11 rounded-2xl border border-line bg-soft px-3 text-sm font-medium text-ink outline-none focus:border-brand focus:bg-white"
+            className="h-11 rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-sm font-medium text-neutral-900 outline-none focus:border-neutral-900 focus:bg-white"
           >
             <option value="all">All India</option>
             {cities.map((c) => (
@@ -80,14 +80,14 @@ export function SearchBar({
 
         {/* Category */}
         <label className="flex flex-col gap-1 lg:col-span-3">
-          <span className="flex items-center gap-1 text-xs font-semibold text-ink-soft">
-            <Tag className="h-3.5 w-3.5 text-ink" />
+          <span className="flex items-center gap-1 text-xs font-semibold text-neutral-600">
+            <Tag className="h-3.5 w-3.5 text-neutral-900" />
             Category
           </span>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="h-11 rounded-2xl border border-line bg-soft px-3 text-sm font-medium text-ink outline-none focus:border-brand focus:bg-white"
+            className="h-11 rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-sm font-medium text-neutral-900 outline-none focus:border-neutral-900 focus:bg-white"
           >
             <option value="all">All Categories</option>
             {categories.map((cat) => (
@@ -100,22 +100,22 @@ export function SearchBar({
 
         {/* Check-in Date */}
         <label className="flex flex-col gap-1 lg:col-span-2">
-          <span className="flex items-center gap-1 text-xs font-semibold text-ink-soft">
-            <Calendar className="h-3.5 w-3.5 text-ink" />
+          <span className="flex items-center gap-1 text-xs font-semibold text-neutral-600">
+            <Calendar className="h-3.5 w-3.5 text-neutral-900" />
             Start Date
           </span>
           <input
             type="date"
             value={checkIn}
             onChange={(e) => setCheckIn(e.target.value)}
-            className="h-11 rounded-2xl border border-line bg-soft px-3 text-sm text-ink outline-none focus:border-brand focus:bg-white"
+            className="h-11 rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-sm text-neutral-900 outline-none focus:border-neutral-900 focus:bg-white"
           />
         </label>
 
         {/* Check-out Date */}
         <label className="flex flex-col gap-1 lg:col-span-2">
-          <span className="flex items-center gap-1 text-xs font-semibold text-ink-soft">
-            <Calendar className="h-3.5 w-3.5 text-ink-mute" />
+          <span className="flex items-center gap-1 text-xs font-semibold text-neutral-600">
+            <Calendar className="h-3.5 w-3.5 text-neutral-400" />
             End Date
           </span>
           <input
@@ -123,20 +123,20 @@ export function SearchBar({
             value={checkOut}
             min={checkIn || undefined}
             onChange={(e) => setCheckOut(e.target.value)}
-            className="h-11 rounded-2xl border border-line bg-soft px-3 text-sm text-ink outline-none focus:border-brand focus:bg-white"
+            className="h-11 rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-sm text-neutral-900 outline-none focus:border-neutral-900 focus:bg-white"
           />
         </label>
 
         {/* Guests / Units */}
         <label className="flex flex-col gap-1 lg:col-span-1">
-          <span className="flex items-center gap-1 text-xs font-semibold text-ink-soft">
-            <Users className="h-3.5 w-3.5 text-ink" />
+          <span className="flex items-center gap-1 text-xs font-semibold text-neutral-600">
+            <Users className="h-3.5 w-3.5 text-neutral-900" />
             Guests
           </span>
           <select
             value={guests}
             onChange={(e) => setGuests(e.target.value)}
-            className="h-11 rounded-2xl border border-line bg-soft px-2.5 text-sm font-medium text-ink outline-none focus:border-brand focus:bg-white"
+            className="h-11 rounded-lg border border-neutral-200 bg-neutral-50 px-2.5 text-sm font-medium text-neutral-900 outline-none focus:border-neutral-900 focus:bg-white"
           >
             <option value="1">1</option>
             <option value="2">2</option>
@@ -149,7 +149,7 @@ export function SearchBar({
         <div className="flex items-end lg:col-span-2">
           <button
             type="submit"
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl bg-brand px-4 text-sm font-semibold text-white transition hover:bg-ink"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-neutral-900 px-4 text-sm font-semibold text-white transition hover:bg-neutral-700"
           >
             <Search className="h-4 w-4" />
             <span>Compare Prices</span>
@@ -159,13 +159,13 @@ export function SearchBar({
 
       {/* Optional area / keyword filter */}
       {!compact && (
-        <div className="mt-3 flex flex-col gap-2 border-t border-line pt-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-3 flex flex-col gap-2 border-t border-neutral-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
           <input
             type="text"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Optional: search neighborhood or item (e.g. Koregaon Park, Activa, tent)..."
-            className="w-full rounded-2xl border border-line bg-soft px-3.5 py-2 text-sm text-ink placeholder:text-ink-mute outline-none focus:border-brand focus:bg-white"
+            className="w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:border-neutral-900 focus:bg-white"
           />
         </div>
       )}

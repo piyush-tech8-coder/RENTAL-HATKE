@@ -24,8 +24,8 @@ export default function RootError({ error, retry }: ErrorProps) {
 
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-md items-center justify-center px-4 py-12">
-      <div className="w-full rounded-2xl border border-line bg-white p-8 text-center">
-        <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
+      <div className="w-full rounded-lg border border-line bg-white p-8 text-center">
+        <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
           <Home className="h-8 w-8" />
         </div>
         <h1 className="text-2xl font-semibold text-ink">
@@ -38,14 +38,14 @@ export default function RootError({ error, retry }: ErrorProps) {
           <button
             type="button"
             onClick={() => retry()}
-            className="inline-flex items-center gap-2 rounded-2xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink"
           >
             <RefreshCw className="h-4 w-4" />
             Try Again
           </button>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-2xl border border-line bg-soft px-5 py-2.5 text-sm font-semibold text-ink hover:bg-soft"
+            className="inline-flex items-center gap-2 rounded-lg border border-line bg-soft px-5 py-2.5 text-sm font-semibold text-ink hover:bg-soft"
           >
             Go Home
           </Link>

@@ -53,9 +53,9 @@ export function AdminActions() {
           type="button"
           disabled={runningMode !== null}
           onClick={() => void triggerRefresh(true)}
-          className="flex flex-col items-start gap-2 rounded-2xl border border-line bg-white p-5 text-left transition hover:border-brand disabled:opacity-60"
+          className="flex flex-col items-start gap-2 rounded-lg border border-line bg-white p-5 text-left transition hover:border-brand disabled:opacity-60"
         >
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-soft text-ink">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-soft text-ink">
             <Play className="h-5 w-5" />
           </span>
           <span className="font-semibold text-ink">
@@ -70,9 +70,9 @@ export function AdminActions() {
           type="button"
           disabled={runningMode !== null}
           onClick={() => void triggerRefresh(false)}
-          className="flex flex-col items-start gap-2 rounded-2xl border border-line bg-white p-5 text-left transition hover:border-brand disabled:opacity-60"
+          className="flex flex-col items-start gap-2 rounded-lg border border-line bg-white p-5 text-left transition hover:border-brand disabled:opacity-60"
         >
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-soft text-emerald-700">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-soft text-emerald-700">
             <RefreshCw
               className={`h-5 w-5 ${runningMode === "live" ? "animate-spin" : ""}`}
             />
@@ -87,9 +87,9 @@ export function AdminActions() {
 
         <Link
           href="/discounts/verify"
-          className="flex flex-col items-start gap-2 rounded-2xl border border-line bg-white p-5 text-left transition hover:border-brand"
+          className="flex flex-col items-start gap-2 rounded-lg border border-line bg-white p-5 text-left transition hover:border-brand"
         >
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-soft text-ink-soft">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-soft text-ink-soft">
             <ShieldCheck className="h-5 w-5" />
           </span>
           <span className="font-semibold text-ink">Shop Partner Check</span>
@@ -102,7 +102,7 @@ export function AdminActions() {
       {errorMsg && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800"
+          className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
           <span>{errorMsg}</span>
@@ -110,7 +110,7 @@ export function AdminActions() {
       )}
 
       {summary && (
-        <div className="space-y-3 rounded-2xl border border-line bg-soft p-4 text-xs text-ink">
+        <div className="space-y-3 rounded-lg border border-line bg-soft p-4 text-xs text-ink">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 font-semibold">
               <CheckCircle2 className="h-4 w-4 text-emerald-700" />
@@ -128,7 +128,7 @@ export function AdminActions() {
               {summary.results.map((r) => (
                 <div
                   key={r.providerSlug}
-                  className="rounded-2xl border border-line bg-white px-3 py-2 text-ink"
+                  className="rounded-lg border border-line bg-white px-3 py-2 text-ink"
                 >
                   <p className="font-semibold text-ink">{r.providerName}</p>
                   <p className="text-[11px] text-ink-soft">

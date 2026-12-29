@@ -1,0 +1,27 @@
+name: Discover Kolhapur Places (Google Places)
+
+on:
+  schedule:
+    # Weekly, Mondays 03:00 UTC. Google Places is a paid API, so keep this infrequent.
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Fetch and match only, write nothing"
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger /api/cron/ingest
+        run: |
+          BASE_URL="${{ secrets.SITE_URL }}"
+          BASE_URL="${BASE_URL%/}"
+          ENDPOINT="${BASE_URL}/api/cron/ingest"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ENDPOINT="${ENDPOINT}?dryRun=1"; fi
+          curl --fail-with-body --silent --show-error -X POST "$ENDPOINT" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
