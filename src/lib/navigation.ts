@@ -9,7 +9,7 @@ export interface NavItem {
  */
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { href: "/search", label: "Compare Rentals", shortLabel: "Compare" },
-  { href: "/guide", label: "Pune Guide", shortLabel: "Guide" },
+  { href: "/guide", label: "City Guide", shortLabel: "Guide" },
   { href: "/discounts", label: "Student Discounts", shortLabel: "Discounts" },
   { href: "/account", label: "Saved & Alerts", shortLabel: "Saved" },
 ];

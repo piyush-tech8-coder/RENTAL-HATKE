@@ -4,9 +4,9 @@
 
 ---
 
-## Design system
+## Design system (minimalist)
 
-Warm cream paper (`#fff8ee`), grape ink (`#241b4b`), coral action (`#e8441a`), and sunny/mint/grape accents paired with **Hanken Grotesk** (`@fontsource-variable/hanken-grotesk`). Tokens, gradients, and motion utilities live in `src/app/globals.css`.
+Neutral black-and-white palette, one typeface (Hanken Grotesk via `@fontsource-variable/hanken-grotesk`), flat 1px borders instead of shadows, 8px radius on surfaces, no gradients or all-caps labels. Green is used only for savings. Tokens live in `src/app/globals.css`.
 
 ## Tech Stack (Free Tier)
 
@@ -57,10 +57,7 @@ Warm cream paper (`#fff8ee`), grape ink (`#241b4b`), coral action (`#e8441a`), a
 | --- | --- | --- |
 | [`src/lib/providers/types.ts`](src/lib/providers/types.ts) | **TypeScript Interface** | Defines `ProviderAdapter` (`getPrices(listings)`), `ProviderListingInput`, and `AdapterPriceQuote` so all prices enter strictly from manual entries or official partner APIs/feeds (no scraping). |
 | [`src/lib/providers/adapters/manual.ts`](src/lib/providers/adapters/manual.ts) | **TypeScript Adapter** | `manualAdapter` (`adapter_key = "manual"`) reads the latest verified manual rates in Supabase and stamps fresh verification snapshots without inventing prices. |
-| [`src/lib/providers/adapters/http-feed.ts`](src/lib/providers/adapters/http-feed.ts) | **TypeScript HTTP Feed Adapters** | Production-ready `hotelsFeedAdapter`, `mobilityFeedAdapter`, and `genericFeedAdapter` (`ota-official-api`, `mobility-official-api`, `affiliate-feed`) plus `createHttpFeedAdapter()` factory for official partner APIs & affiliate feeds. |
-| [`src/app/api/ingest/prices/route.ts`](src/app/api/ingest/prices/route.ts) | **Next.js Route Handler** | Push-based `POST /api/ingest/prices` endpoint (`CRON_SECRET` protected) for partner webhooks, scripts, or Google Sheets. |
-| [`scripts/import-catalog.mjs`](scripts/import-catalog.mjs) + [`data/catalog-template.csv`](data/catalog-template.csv) | **Node CLI Importer** | Bulk CSV/JSON importer (`npm run import:catalog`) for cities, listings, providers, and price snapshots; see [`docs/DATA-SOURCES.md`](docs/DATA-SOURCES.md). |
-| [`supabase/migrations/003_india_cities.sql`](supabase/migrations/003_india_cities.sql) | **PostgreSQL Migration** | Idempotent migration adding 132 Indian cities & tourist destinations. |
+| [`src/lib/providers/adapters/affiliate-feed-stub.ts`](src/lib/providers/adapters/affiliate-feed-stub.ts) | **TypeScript Adapter Stubs** | Ready-to-wire `affiliateFeedStubAdapter`, `otaOfficialApiStubAdapter`, and `mobilityOfficialApiStubAdapter` plus `createAffiliateFeedStubAdapter()` factory for plugging in official affiliate feed URLs & tokens later. |
 | [`src/lib/providers/registry.ts`](src/lib/providers/registry.ts) | **Next.js Server Orchestrator + Supabase Admin** | Maps `providers.adapter_key` to its adapter (`getProviderAdapter()`), executes `runPriceRefresh()`, inserts new `price_snapshots`, updates `last_triggered_at` on triggered `price_alerts`, and simulates safely in offline preview mode. |
 | [`src/app/api/cron/refresh/route.ts`](src/app/api/cron/refresh/route.ts) | **Next.js Route Handler + Node `crypto`** | Secured `GET`/`POST /api/cron/refresh` endpoint verifying `CRON_SECRET` (`timingSafeEqual`), supporting `?dryRun=1` and `?provider=<slug>` parameters. |
 | [`.github/workflows/refresh-prices.yml`](.github/workflows/refresh-prices.yml) | **GitHub Actions YAML** | Scheduled workflow running every 6 hours (`0 */6 * * *`) plus manual `workflow_dispatch` trigger calling `${SITE_URL}/api/cron/refresh` with `CRON_SECRET`. |

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { EmailCodeForm } from "@/components/auth/EmailCodeForm";
 import { LoginForm } from "@/components/auth/LoginForm";
 import { PhoneLoginForm } from "@/components/auth/PhoneLoginForm";
 
@@ -12,19 +13,21 @@ interface AuthPanelProps {
 
 /** Phone OTP (default) or email login, switched with a minimal segmented control. */
 export function AuthPanel({ supabaseReady, nextPath, initialError }: AuthPanelProps) {
-  const [tab, setTab] = useState<"phone" | "email">("phone");
+  const phoneLive = process.env.NEXT_PUBLIC_PHONE_OTP_ENABLED === "true";
+  const [tab, setTab] = useState<"code" | "phone" | "email">(phoneLive ? "phone" : "code");
 
   return (
     <div className="space-y-4">
       <div
         role="tablist"
         aria-label="Login method"
-        className="grid grid-cols-2 gap-1 rounded-full bg-neutral-100 p-1 text-sm font-semibold"
+        className="grid grid-cols-3 gap-1 rounded-full bg-neutral-100 p-1 text-sm font-semibold"
       >
         {(
           [
+            ["code", "Email code"],
             ["phone", "Mobile OTP"],
-            ["email", "Email"],
+            ["email", "Password"],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -48,7 +51,9 @@ export function AuthPanel({ supabaseReady, nextPath, initialError }: AuthPanelPr
         </div>
       )}
 
-      {tab === "phone" ? (
+      {tab === "code" ? (
+        <EmailCodeForm supabaseReady={supabaseReady} nextPath={nextPath} />
+      ) : tab === "phone" ? (
         <PhoneLoginForm supabaseReady={supabaseReady} nextPath={nextPath} />
       ) : (
         <LoginForm supabaseReady={supabaseReady} nextPath={nextPath} initialError={initialError} />

@@ -21,7 +21,7 @@ export function MobileNav() {
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 shadow-[0_-8px_24px_-12px_rgba(26,22,46,0.15)] backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white   md:hidden"
     >
       <ul className="grid grid-cols-5">
         {MOBILE_TABS.map(({ href, label, icon: Icon }) => {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, User, X } from "lucide-react";
+import { CityPicker } from "@/components/city/CityPicker";
 import { PRIMARY_NAV_ITEMS } from "@/lib/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -58,7 +59,7 @@ export function Header() {
           <Link href="/" className="text-base font-semibold tracking-tight text-neutral-900">
             Rental Hatke
           </Link>
-          <span className="hidden text-sm text-neutral-500 sm:inline">India</span>
+          <CityPicker />
         </div>
 
         {/* Desktop Navigation */}

@@ -164,7 +164,7 @@ export function SearchBar({
             type="text"
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Optional: search neighborhood or item (e.g. Koregaon Park, Activa, tent)..."
+            placeholder="Optional: search an area or item (e.g. Activa, tent)"
             className="w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3.5 py-2 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none focus:border-neutral-900 focus:bg-white"
           />
         </div>

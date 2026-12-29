@@ -1,3 +1,4 @@
+import { getSelectedCity } from "@/lib/city-server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -7,15 +8,15 @@ import { DiscountsClient } from "@/components/discounts/DiscountsClient";
 import { getDiscountsPageData } from "@/lib/data/discounts";
 
 export const metadata: Metadata = {
-  title: "Student Discounts & QR Coupons in Pune",
+  title: "Student Discounts & QR Coupons",
   description:
-    "Claim verified student coupon codes and QR passes at Pune cafes, camping gear stores, and bike rentals.",
+    "Claim verified student coupon codes and QR passes at local cafes, camping gear stores, and bike rentals.",
 };
 
 async function DiscountsContent() {
   await connection();
   const { shops, user, redemptions, dataSource } =
-    await getDiscountsPageData("pune");
+    await getDiscountsPageData((await getSelectedCity()).slug);
 
   return (
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-10">
@@ -23,7 +24,7 @@ async function DiscountsContent() {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 rounded-full border border-line bg-soft px-3 py-1 text-xs font-semibold text-emerald-700">
             <TicketPercent className="h-3.5 w-3.5" />
-            Pune Student Perks
+            Student Perks
           </div>
           <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Student Discounts &amp; QR Passes

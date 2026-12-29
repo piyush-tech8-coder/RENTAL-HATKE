@@ -216,10 +216,10 @@ export function VerifyCouponForm({
               </p>
               {result.redemption && (
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                  <span className="rounded-lg bg-white px-2.5 py-1 font-mono font-semibold ring-1 ring-line">
+                  <span className="rounded-md bg-white px-2.5 py-1 font-mono font-semibold ring-1 ring-line">
                     {result.redemption.couponCode}
                   </span>
-                  <span className="rounded-lg bg-white px-2.5 py-1 font-semibold ring-1 ring-line">
+                  <span className="rounded-md bg-white px-2.5 py-1 font-semibold ring-1 ring-line">
                     {result.redemption.discountLabel} ·{" "}
                     {result.redemption.offerTitle}
                   </span>

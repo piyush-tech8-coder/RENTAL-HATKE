@@ -202,7 +202,7 @@ export function DiscountsClient({
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="rounded-lg bg-soft px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
+                    <span className="rounded-md bg-soft px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
                       {shop.shop_type}
                     </span>
                     <h2 className="mt-1 text-lg font-semibold text-ink">

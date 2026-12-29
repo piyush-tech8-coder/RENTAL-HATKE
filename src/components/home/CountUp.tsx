@@ -10,12 +10,12 @@ export function CountUp({ value, prefix = "" }: { value: number; prefix?: string
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    let raf = 0;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || typeof IntersectionObserver === "undefined") {
-      raf = requestAnimationFrame(() => setShown(value));
-      return () => cancelAnimationFrame(raf);
+      setShown(value);
+      return;
     }
+    let raf = 0;
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       io.disconnect();

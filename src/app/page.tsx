@@ -2,19 +2,11 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { ArrowRight, BadgeCheck, Building2, Clock, Receipt, Tent } from "lucide-react";
-import { HeroPriceCard } from "@/components/home/HeroPriceCard";
+import { BikeHero3D } from "@/components/home/BikeHero3D";
+import { getSelectedCity } from "@/lib/city-server";
 import { ComparisonCard } from "@/components/search/ComparisonCard";
 import { SearchBar } from "@/components/search/SearchBar";
 import { getCatalogMeta, searchComparisons } from "@/lib/data/rentals";
-
-const BIKE_CITIES = [
-  { slug: "kolhapur", name: "Kolhapur" },
-  { slug: "pune", name: "Pune" },
-  { slug: "goa", name: "Goa" },
-  { slug: "mumbai", name: "Mumbai" },
-  { slug: "bengaluru", name: "Bengaluru" },
-  { slug: "manali", name: "Manali" },
-];
 
 const POINTS = [
   { icon: Receipt, title: "All-in price", text: "Taxes, fees and deposit shown before you click." },
@@ -25,18 +17,22 @@ const POINTS = [
 async function HeroSearch() {
   await connection();
   const { cities, categories } = await getCatalogMeta();
+  const city = await getSelectedCity();
   return (
     <SearchBar
       cities={cities}
       categories={categories}
-      initialValues={{ category: "bikes-scooters" }}
+      key={city.slug}
+      initialValues={{ city: city.slug, category: "bikes-scooters" }}
     />
   );
 }
 
 async function BikeDeals() {
   await connection();
+  const city = await getSelectedCity();
   const { items, generatedAtMs } = await searchComparisons({
+    city: city.slug,
     category: "bikes-scooters",
     sort: "savings",
   });
@@ -48,12 +44,12 @@ async function BikeDeals() {
       <div className="flex items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl">
-            Bike deals right now
+            Bike deals in {city.name}
           </h2>
           <p className="mt-1 text-sm text-neutral-500">Biggest gaps between providers.</p>
         </div>
         <Link
-          href="/search?category=bikes-scooters"
+          href={`/search?city=${city.slug}&category=bikes-scooters`}
           className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-neutral-900 hover:text-neutral-500"
         >
           All bikes <ArrowRight className="h-4 w-4" />
@@ -76,7 +72,7 @@ export default function HomePage() {
         <div className="space-y-6">
           <p className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-semibold text-neutral-700">
             <span className="h-2 w-2 rounded-full bg-[#c8ff3d] ring-1 ring-neutral-900" />
-            Bike &amp; scooter rentals · Kolhapur, Pune and more
+            Bike &amp; scooter rentals · Starting in Kolhapur
           </p>
           <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-neutral-900 sm:text-6xl">
             Rent the ride.
@@ -95,15 +91,15 @@ export default function HomePage() {
               Compare bikes <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/search?city=kolhapur&category=bikes-scooters"
+              href="/guide"
               className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-6 py-3 text-sm font-semibold text-neutral-900 transition hover:border-neutral-900 active:scale-95"
             >
-              Bikes in Kolhapur
+              Explore your city
             </Link>
           </div>
         </div>
 
-        <HeroPriceCard />
+        <BikeHero3D />
       </section>
 
       {/* Search */}
@@ -111,18 +107,6 @@ export default function HomePage() {
         <Suspense fallback={<div className="h-36 animate-pulse rounded-lg bg-neutral-100" />}>
           <HeroSearch />
         </Suspense>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="text-sm text-neutral-500">Popular:</span>
-          {BIKE_CITIES.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/search?city=${c.slug}&category=bikes-scooters`}
-              className="rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-sm font-medium text-neutral-700 transition hover:border-neutral-900 hover:text-neutral-900"
-            >
-              {c.name}
-            </Link>
-          ))}
-        </div>
       </section>
 
       {/* Deals */}

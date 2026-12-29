@@ -2,6 +2,8 @@
 // Falls back cleanly to static Pune preview data when Supabase is not configured yet.
 
 import { FALLBACK_PLACES, FALLBACK_SHOPS } from "@/lib/data/guide-fallback";
+import { KOLHAPUR_PLACES } from "@/lib/data/kolhapur-places";
+import { resolveCity } from "@/lib/cities";
 import { getGuideMediaUrl, isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 import type { Offer, Place, Shop } from "@/types/database";
@@ -41,7 +43,7 @@ function hydrateShop(
  * Fetches all local guide places for a city slug, ordered featured-first.
  */
 export async function getPlaces(
-  citySlug = "pune"
+  citySlug = "kolhapur"
 ): Promise<{ places: GuidePlace[]; dataSource: "supabase" | "preview" }> {
   if (isSupabaseConfigured()) {
     try {
@@ -75,7 +77,9 @@ export async function getPlaces(
   }
 
   return {
-    places: FALLBACK_PLACES.map((p) => hydratePlace(p, "Pune")),
+    places: [...KOLHAPUR_PLACES, ...FALLBACK_PLACES]
+      .filter((p) => p.city_id === `city-${citySlug}`)
+      .map((p) => hydratePlace(p, resolveCity(citySlug).name)),
     dataSource: "preview",
   };
 }
@@ -127,7 +131,7 @@ export async function getPlaceDetail(slug: string): Promise<{
     }
   }
 
-  const fallback = FALLBACK_PLACES.find((p) => p.slug === slug);
+  const fallback = [...KOLHAPUR_PLACES, ...FALLBACK_PLACES].find((p) => p.slug === slug);
   if (!fallback) return null;
 
   const allShops = FALLBACK_SHOPS.map((s) => hydrateShop(s, "Pune"));
@@ -135,7 +139,7 @@ export async function getPlaceDetail(slug: string): Promise<{
   const nearbyShops = linked.length > 0 ? linked : allShops.slice(0, 2);
 
   return {
-    place: hydratePlace(fallback, "Pune"),
+    place: hydratePlace(fallback, resolveCity(fallback.city_id.replace("city-", "")).name),
     nearbyShops,
     dataSource: "preview",
   };
@@ -145,7 +149,7 @@ export async function getPlaceDetail(slug: string): Promise<{
  * Fetches all active shops offering student discounts in the given city.
  */
 export async function getShopsWithOffers(
-  citySlug = "pune"
+  citySlug = "kolhapur"
 ): Promise<{ shops: ShopWithOffers[]; dataSource: "supabase" | "preview" }> {
   if (isSupabaseConfigured()) {
     try {
@@ -179,7 +183,9 @@ export async function getShopsWithOffers(
   }
 
   return {
-    shops: FALLBACK_SHOPS.map((s) => hydrateShop(s, "Pune")),
+    shops: FALLBACK_SHOPS.filter((s) => s.city_id === `city-${citySlug}`).map((s) =>
+      hydrateShop(s, resolveCity(citySlug).name)
+    ),
     dataSource: "preview",
   };
 }

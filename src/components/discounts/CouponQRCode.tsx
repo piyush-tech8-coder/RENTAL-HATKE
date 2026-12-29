@@ -143,7 +143,7 @@ export function CouponQRCode({
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-1 text-[11px] font-semibold text-ink ring-1 ring-line hover:bg-soft"
+              className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 text-[11px] font-semibold text-ink ring-1 ring-line hover:bg-soft"
               aria-label="Copy coupon code"
             >
               {copied ? (

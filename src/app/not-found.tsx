@@ -30,7 +30,7 @@ export default function NotFound() {
             className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-soft"
           >
             <Compass className="h-4 w-4" />
-            Pune Guide
+            City Guide
           </Link>
         </div>
       </div>

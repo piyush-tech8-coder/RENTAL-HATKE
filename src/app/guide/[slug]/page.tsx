@@ -51,7 +51,7 @@ async function PlaceDetailContent({ params }: PlacePageProps) {
           className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ink"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Pune Guide
+          Back to City Guide
         </Link>
         <span className="rounded-full bg-soft px-3 py-1 text-xs font-medium text-ink-soft">
           {dataSource === "supabase" ? "Live DB & Storage" : "Offline Preview"}
@@ -61,7 +61,7 @@ async function PlaceDetailContent({ params }: PlacePageProps) {
       {/* Header */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-lg bg-soft px-2.5 py-0.5 text-xs font-semibold text-ink">
+          <span className="rounded-md bg-soft px-2.5 py-0.5 text-xs font-semibold text-ink">
             {emoji} {typeLabel}
           </span>
           {place.is_featured && (
@@ -80,7 +80,7 @@ async function PlaceDetailContent({ params }: PlacePageProps) {
             <MapPin className="h-4 w-4 text-ink-mute" />
             {place.area}, {place.city_name}
           </span>
-          <span className="rounded-lg bg-soft px-2.5 py-0.5 text-xs font-semibold text-ink">
+          <span className="rounded-md bg-soft px-2.5 py-0.5 text-xs font-semibold text-ink">
             Budget: {place.price_range}
           </span>
         </div>
@@ -111,7 +111,7 @@ async function PlaceDetailContent({ params }: PlacePageProps) {
             <span>Open in Google Maps</span>
           </a>
           <Link
-            href={`/search?city=pune&q=${encodeURIComponent(place.area)}`}
+            href={`/search?city=${place.city_name.toLowerCase()}&q=${encodeURIComponent(place.area)}`}
             className="inline-flex items-center gap-2 rounded-lg border border-line bg-soft px-4 py-2.5 text-sm font-semibold text-ink hover:bg-soft"
           >
             Find nearby rentals

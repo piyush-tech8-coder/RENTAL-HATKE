@@ -1,3 +1,4 @@
+import { getSelectedCity } from "@/lib/city-server";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -30,7 +31,7 @@ async function SearchResultsContent({ searchParams }: SearchPageProps) {
   await connection();
   const raw = await searchParams;
 
-  const city = getSingleParam(raw, "city") || "all";
+  const city = getSingleParam(raw, "city") || (await getSelectedCity()).slug;
   const category = getSingleParam(raw, "category") || "all";
   const q = getSingleParam(raw, "q") || "";
   const checkIn = getSingleParam(raw, "checkIn") || "";
@@ -80,6 +81,7 @@ async function SearchResultsContent({ searchParams }: SearchPageProps) {
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       {/* Sticky/Compact Search Bar */}
       <SearchBar
+        key={city}
         cities={cities}
         categories={categories}
         initialValues={{
