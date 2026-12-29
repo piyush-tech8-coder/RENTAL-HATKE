@@ -1,4 +1,5 @@
 import type { Category, City } from "@/types/database";
+import { KOLHAPUR_CITY, KOLHAPUR_LISTINGS } from "./kolhapur-fallback";
 
 export interface FallbackProviderQuote {
   providerListingId: string;
@@ -18,6 +19,8 @@ export interface FallbackListingSeed {
   id: string;
   slug: string;
   title: string;
+  /** Defaults to "pune" when omitted. */
+  citySlug?: string;
   categorySlug: string;
   area: string;
   description: string;
@@ -38,6 +41,7 @@ export const FALLBACK_CITIES: City[] = [
     is_active: true,
     created_at: "2026-01-01T00:00:00Z",
   },
+  KOLHAPUR_CITY,
 ];
 
 export const FALLBACK_CATEGORIES: Category[] = [
@@ -45,7 +49,7 @@ export const FALLBACK_CATEGORIES: Category[] = [
     id: "cat-stays",
     name: "Hotels & Homestays",
     slug: "hotels-homestays",
-    description: "Verified hotels, studios, and hostels across Pune.",
+    description: "Verified hotels, studios, and hostels.",
     unit_label: "night",
     sort_order: 1,
     created_at: "2026-01-01T00:00:00Z",
@@ -70,7 +74,7 @@ export const FALLBACK_CATEGORIES: Category[] = [
   },
 ];
 
-export const FALLBACK_LISTINGS: FallbackListingSeed[] = [
+const PUNE_LISTINGS: FallbackListingSeed[] = [
   {
     id: "lst-1",
     slug: "kp-lane7-boutique-studio",
@@ -702,3 +706,5 @@ export const FALLBACK_LISTINGS: FallbackListingSeed[] = [
     ],
   },
 ];
+
+export const FALLBACK_LISTINGS: FallbackListingSeed[] = [...PUNE_LISTINGS, ...KOLHAPUR_LISTINGS];

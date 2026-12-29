@@ -18,7 +18,7 @@ export default function GlobalError({
   return (
     <html lang="en">
       <body className="flex min-h-screen items-center justify-center bg-soft px-4 font-sans text-ink">
-        <div className="w-full max-w-md rounded-2xl border border-line bg-white p-8 text-center">
+        <div className="w-full max-w-md rounded-lg border border-line bg-white p-8 text-center">
           <h1 className="text-2xl font-semibold text-ink">
             Application Error
           </h1>
@@ -28,7 +28,7 @@ export default function GlobalError({
           <button
             type="button"
             onClick={() => retry()}
-            className="mt-6 inline-flex items-center justify-center rounded-2xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink"
+            className="mt-6 inline-flex items-center justify-center rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink"
           >
             Try Again
           </button>

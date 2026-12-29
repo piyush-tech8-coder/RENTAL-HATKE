@@ -1,7 +1,12 @@
 // Data layer for the individual listing detail page (`/listings/[slug]`).
 
-import { FALLBACK_CATEGORIES, FALLBACK_LISTINGS } from "@/lib/data/pune-fallback";
+import {
+  FALLBACK_CATEGORIES,
+  FALLBACK_CITIES,
+  FALLBACK_LISTINGS,
+} from "@/lib/data/pune-fallback";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 export interface ProviderQuote {
@@ -17,6 +22,8 @@ export interface ProviderQuote {
   cancellationPolicy: string;
   freeCancellation: boolean;
   fetchedAt: string;
+  /** Vendor WhatsApp number (digits with country code), when the vendor shared one. */
+  whatsappNumber?: string;
 }
 
 export interface ListingRentalPolicy {
@@ -35,6 +42,7 @@ export interface ListingReview {
   rating: number;
   comment: string;
   createdAt: string;
+  photos: string[];
 }
 
 export interface ListingDetail {
@@ -116,6 +124,8 @@ function buildFallbackPolicy(
 export async function getListingDetail(
   slug: string
 ): Promise<ListingDetail | null> {
+  // Opt in to request-time rendering before reading the clock (needed by Cache Components).
+  await connection();
   const generatedAtMs = Date.now();
 
   if (isSupabaseConfigured()) {
@@ -148,11 +158,32 @@ export async function getListingDetail(
               .maybeSingle(),
             supabase
               .from("reviews")
-              .select("id, author_name, rating, comment, created_at")
+              .select("id, author_name, rating, comment, created_at, photos")
               .eq("listing_id", listing.id)
+              .eq("status", "approved")
               .order("created_at", { ascending: false })
               .limit(10),
           ]);
+
+        // Older databases (before migration 005) have no photos/status columns: fall back gracefully.
+        let reviewRows = (reviewsRes.data ?? null) as Array<Record<string, unknown>> | null;
+        if (reviewsRes.error) {
+          const legacy = await supabase
+            .from("reviews")
+            .select("id, author_name, rating, comment, created_at")
+            .eq("listing_id", listing.id)
+            .order("created_at", { ascending: false })
+            .limit(10);
+          reviewRows = (legacy.data ?? null) as Array<Record<string, unknown>> | null;
+        }
+
+        // Optional vendor WhatsApp numbers (column exists after migration 005).
+        const waRes = await supabase.from("providers").select("id, whatsapp_number");
+        const whatsappById = new Map<string, string>(
+          (waRes.error ? [] : (waRes.data ?? []))
+            .filter((p) => p.whatsapp_number)
+            .map((p) => [p.id as string, p.whatsapp_number as string])
+        );
 
         const providerMap = new Map(
           (providersRes.data ?? []).map((p) => [
@@ -162,7 +193,7 @@ export async function getListingDetail(
         );
 
         const providerQuotes: ProviderQuote[] = (pricesRes.data ?? [])
-          .map((row) => {
+          .map((row): ProviderQuote | null => {
             const prov = providerMap.get(row.provider_id as string);
             if (!prov) return null;
             return {
@@ -178,6 +209,7 @@ export async function getListingDetail(
               cancellationPolicy: row.cancellation_policy as string,
               freeCancellation: Boolean(row.free_cancellation),
               fetchedAt: row.fetched_at as string,
+              whatsappNumber: whatsappById.get(prov.id),
             };
           })
           .filter((q): q is ProviderQuote => q !== null)
@@ -217,12 +249,13 @@ export async function getListingDetail(
             }
           : buildFallbackPolicy(categorySlug, cheapestDeposit);
 
-        const reviews: ListingReview[] = (reviewsRes.data ?? []).map((r) => ({
+        const reviews: ListingReview[] = (reviewRows ?? []).map((r) => ({
           id: r.id as string,
           authorName: r.author_name as string,
           rating: Number(r.rating),
           comment: r.comment as string,
           createdAt: r.created_at as string,
+          photos: Array.isArray(r.photos) ? (r.photos as string[]) : [],
         }));
 
         return {
@@ -286,7 +319,8 @@ export async function getListingDetail(
     slug: fallback.slug,
     title: fallback.title,
     area: fallback.area,
-    cityName: "Pune",
+    cityName:
+      FALLBACK_CITIES.find((c) => c.slug === (fallback.citySlug ?? "pune"))?.name ?? "Pune",
     categoryName: category.name,
     categorySlug: category.slug,
     unitLabel: category.unit_label,
@@ -305,6 +339,7 @@ export async function getListingDetail(
         rating: 5,
         comment: `Transparent pricing and smooth pickup in ${fallback.area}. Total price matched exactly at checkout.`,
         createdAt: new Date(generatedAtMs - 3 * 86_400_000).toISOString(),
+        photos: [],
       },
     ],
     dataSource: "preview",

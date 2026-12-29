@@ -11,7 +11,7 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-10 px-4 py-12 sm:px-6 sm:py-16">
       <header className="space-y-4 text-center">
-        <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-soft text-ink-soft">
+        <div className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-lg bg-soft text-ink-soft">
           <Mail className="h-8 w-8" />
         </div>
         <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -22,7 +22,7 @@ export default function ContactPage() {
         </p>
       </header>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="text-xl font-semibold text-ink">General Inquiries</h2>
         <p className="mt-3 text-ink-soft">
           Email us at <a href="mailto:hello@rentalhatke.com" className="font-semibold text-ink hover:underline">
@@ -34,7 +34,7 @@ export default function ContactPage() {
         </p>
       </section>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="text-xl font-semibold text-ink">Partnership & Provider Inquiries</h2>
         <p className="mt-3 text-ink-soft">
           Are you a rental provider in Pune (hotels, bikes, camping gear) and want to be listed?
@@ -47,7 +47,7 @@ export default function ContactPage() {
         </p>
       </section>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="text-xl font-semibold text-ink">Student Discount Partners</h2>
         <p className="mt-3 text-ink-soft">
           Local Pune businesses (cafes, gear shops, co-working spaces) interested in offering student discounts:
@@ -57,7 +57,7 @@ export default function ContactPage() {
         </p>
       </section>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="text-xl font-semibold text-ink">Bug Reports & Feature Requests</h2>
         <p className="mt-3 text-ink-soft">
           Found a bug or have a feature idea? Open an issue on our
@@ -69,16 +69,16 @@ export default function ContactPage() {
         </p>
       </section>
 
-      <section className="space-y-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+      <section className="space-y-6 rounded-lg border border-line bg-white p-6 sm:p-8">
         <h2 className="text-xl font-semibold text-ink">Follow Us</h2>
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <a href="https://twitter.com/rentalhatke" target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-white px-4 py-2 text-sm font-medium text-ink hover:bg-soft">
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-ink hover:bg-soft">
             <Send className="h-4 w-4 text-ink-soft" />
             <span>@rentalhatke</span>
           </a>
           <a href="https://github.com/rental-hatke" target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-white px-4 py-2 text-sm font-medium text-ink hover:bg-soft">
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-ink hover:bg-soft">
             <GitBranch className="h-4 w-4 text-ink" />
             <span>GitHub</span>
           </a>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { ArrowRight, ExternalLink, MapPin, TicketPercent } from "lucide-react";
+import { getSelectedCity } from "@/lib/city-server";
 import { GuideImage } from "@/components/guide/GuideImage";
 import { ShopDiscountCard } from "@/components/guide/ShopDiscountCard";
 import {
@@ -17,9 +18,8 @@ import {
 import type { PlaceType } from "@/types/database";
 
 export const metadata: Metadata = {
-  title: "Pune Local Guide — Food, Cafes & Student Discount Shops",
-  description:
-    "Explore Pune food spots, heritage cafes, viewpoints, and partner shops offering student discounts — with maps and photos.",
+  title: "City Guide — places, food and rides",
+  description: "Places to see, local food and easy ride ideas for the city you pick.",
 };
 
 type GuidePageProps = {
@@ -40,7 +40,7 @@ function PlaceCard({ place }: { place: GuidePlace }) {
   const typeLabel = PLACE_TYPE_LABELS[place.place_type] ?? place.place_type;
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:border-brand">
+    <article className="flex flex-col overflow-hidden rounded-lg border border-line bg-white transition hover:border-brand">
       <Link href={`/guide/${place.slug}`} className="block">
         <GuideImage
           src={place.image_url}
@@ -54,7 +54,7 @@ function PlaceCard({ place }: { place: GuidePlace }) {
       <div className="flex flex-1 flex-col justify-between p-5">
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-xl bg-soft px-2 py-0.5 text-[11px] font-semibold text-ink">
+            <span className="rounded-md bg-soft px-2 py-0.5 text-[11px] font-semibold text-ink">
               {emoji} {typeLabel}
             </span>
             {place.is_featured && (
@@ -91,7 +91,7 @@ function PlaceCard({ place }: { place: GuidePlace }) {
             href={place.map_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-line bg-soft px-3 py-1.5 text-xs font-semibold text-ink hover:bg-soft"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-soft px-3 py-1.5 text-xs font-semibold text-ink hover:bg-soft"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             <span>Open in Maps</span>
@@ -116,11 +116,11 @@ async function GuideContent({ searchParams }: GuidePageProps) {
     ? (typeParam as PlaceType)
     : "all";
 
+  const city = await getSelectedCity();
   const [{ places, dataSource }, { shops }] = await Promise.all([
-    getPlaces("pune"),
-    getShopsWithOffers("pune"),
+    getPlaces(city.slug),
+    getShopsWithOffers(city.slug),
   ]);
-
   const visiblePlaces =
     activeType === "all"
       ? places
@@ -134,7 +134,7 @@ async function GuideContent({ searchParams }: GuidePageProps) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-line bg-soft px-3 py-1 text-xs font-semibold text-ink">
             <MapPin className="h-3.5 w-3.5" />
-            Pune Local Guide
+            {city.name} Guide
           </div>
           <span className="rounded-full bg-soft px-3 py-1 text-xs font-medium text-ink-soft">
             {dataSource === "supabase" ? "Live DB & Storage" : "Offline Preview"}
@@ -142,12 +142,10 @@ async function GuideContent({ searchParams }: GuidePageProps) {
         </div>
 
         <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-          Food, Cafes & Places Around Pune
+          Food and places around {city.name}
         </h1>
         <p className="max-w-2xl text-sm leading-relaxed text-ink-soft">
-          Curated food joints, heritage cafes, forts, and weekend viewpoints around
-          Pune — complete with Google Maps links and nearby shops offering student
-          discounts.
+          Local food, places to see and easy rides from {city.name}, with map links.
         </p>
 
         <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -201,6 +199,14 @@ async function GuideContent({ searchParams }: GuidePageProps) {
         ))}
       </div>
 
+      <Link href="/ride" className="flex items-center justify-between gap-4 rounded-xl bg-neutral-900 p-6 text-white">
+        <span>
+          <span className="block text-xl font-semibold">Plan a squad ride</span>
+          <span className="mt-1 block text-sm text-neutral-300">Pick a place, split the cost, share it on WhatsApp.</span>
+        </span>
+        <ArrowRight className="h-5 w-5 shrink-0" />
+      </Link>
+
       {/* Partner Shops Offering Student Discounts */}
       <section className="space-y-4 border-t border-line pt-10">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
@@ -210,7 +216,7 @@ async function GuideContent({ searchParams }: GuidePageProps) {
               <span>Shops Offering Student Discounts</span>
             </h2>
             <p className="text-sm text-ink-soft">
-              Partner Pune cafes, gear stores, and rental desks with student deals.
+              {shops.length ? `Partner shops in ${city.name} with student deals.` : `Partner shops in ${city.name} are coming soon.`}
             </p>
           </div>
           <Link
@@ -237,11 +243,11 @@ export default function GuidePage({ searchParams }: GuidePageProps) {
     <Suspense
       fallback={
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-          <div className="h-10 w-64 animate-pulse rounded-2xl bg-line" />
+          <div className="h-10 w-64 animate-pulse rounded-lg bg-line" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="h-72 animate-pulse rounded-2xl bg-line" />
-            <div className="h-72 animate-pulse rounded-2xl bg-line" />
-            <div className="h-72 animate-pulse rounded-2xl bg-line" />
+            <div className="h-72 animate-pulse rounded-lg bg-line" />
+            <div className="h-72 animate-pulse rounded-lg bg-line" />
+            <div className="h-72 animate-pulse rounded-lg bg-line" />
           </div>
         </div>
       }

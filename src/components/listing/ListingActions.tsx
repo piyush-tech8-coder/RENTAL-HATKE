@@ -147,14 +147,14 @@ export function ListingActions({
   }
 
   return (
-    <div className="space-y-3 rounded-2xl border border-line bg-white p-4">
+    <div className="space-y-3 rounded-lg border border-line bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             disabled={savingBookmark}
             onClick={() => void handleToggleSave()}
-            className={`inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               saved
                 ? "bg-brand text-white hover:bg-ink"
                 : "border border-line bg-white text-ink hover:bg-soft"
@@ -167,7 +167,7 @@ export function ListingActions({
           <button
             type="button"
             onClick={() => setShowAlertEditor((prev) => !prev)}
-            className={`inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               alertState
                 ? "bg-brand text-white hover:bg-ink"
                 : "border border-line bg-white text-ink hover:bg-soft"
@@ -211,14 +211,14 @@ export function ListingActions({
               step={10}
               value={targetInput}
               onChange={(e) => setTargetInput(e.target.value)}
-              className="w-40 rounded-2xl border border-line px-3 py-1.5 text-sm text-ink focus:border-brand focus:outline-none"
+              className="w-40 rounded-lg border border-line px-3 py-1.5 text-sm text-ink focus:border-brand focus:outline-none"
             />
           </label>
 
           <button
             type="submit"
             disabled={savingAlert}
-            className="inline-flex items-center gap-1 rounded-2xl bg-brand px-3.5 py-2 text-xs font-semibold text-white hover:bg-ink disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-white hover:bg-ink disabled:opacity-50"
           >
             <Check className="h-3.5 w-3.5" />
             <span>{alertState ? "Update Alert" : "Watch Price"}</span>
@@ -229,7 +229,7 @@ export function ListingActions({
               type="button"
               disabled={savingAlert}
               onClick={() => void handleDeleteAlert()}
-              className="inline-flex items-center gap-1 rounded-2xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Delete</span>

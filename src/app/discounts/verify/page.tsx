@@ -78,8 +78,8 @@ export default function VerifyCouponPage({ searchParams }: VerifyPageProps) {
     <Suspense
       fallback={
         <div className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
-          <div className="h-10 w-64 animate-pulse rounded-2xl bg-line" />
-          <div className="h-72 animate-pulse rounded-2xl bg-line" />
+          <div className="h-10 w-64 animate-pulse rounded-lg bg-line" />
+          <div className="h-72 animate-pulse rounded-lg bg-line" />
         </div>
       }
     >

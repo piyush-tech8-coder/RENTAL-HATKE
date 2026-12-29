@@ -13,24 +13,24 @@ export default function NotFound() {
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-2xl bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink"
           >
             <Home className="h-4 w-4" />
             Home
           </Link>
           <Link
             href="/search"
-            className="inline-flex items-center gap-2 rounded-2xl border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-soft"
+            className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-soft"
           >
             <Search className="h-4 w-4" />
             Search Rentals
           </Link>
           <Link
             href="/guide"
-            className="inline-flex items-center gap-2 rounded-2xl border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-soft"
+            className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink hover:bg-soft"
           >
             <Compass className="h-4 w-4" />
-            Pune Guide
+            City Guide
           </Link>
         </div>
       </div>

@@ -51,7 +51,7 @@ async function PlaceDetailContent({ params }: PlacePageProps) {
           className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ink"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Pune Guide
+          Back to City Guide
         </Link>
         <span className="rounded-full bg-soft px-3 py-1 text-xs font-medium text-ink-soft">
           {dataSource === "supabase" ? "Live DB & Storage" : "Offline Preview"}
@@ -61,7 +61,7 @@ async function PlaceDetailContent({ params }: PlacePageProps) {
       {/* Header */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-xl bg-soft px-2.5 py-0.5 text-xs font-semibold text-ink">
+          <span className="rounded-md bg-soft px-2.5 py-0.5 text-xs font-semibold text-ink">
             {emoji} {typeLabel}
           </span>
           {place.is_featured && (
@@ -80,7 +80,7 @@ async function PlaceDetailContent({ params }: PlacePageProps) {
             <MapPin className="h-4 w-4 text-ink-mute" />
             {place.area}, {place.city_name}
           </span>
-          <span className="rounded-xl bg-soft px-2.5 py-0.5 text-xs font-semibold text-ink">
+          <span className="rounded-md bg-soft px-2.5 py-0.5 text-xs font-semibold text-ink">
             Budget: {place.price_range}
           </span>
         </div>
@@ -92,11 +92,11 @@ async function PlaceDetailContent({ params }: PlacePageProps) {
         alt={place.name}
         emoji={emoji}
         subtitle={`${place.area}, ${place.city_name}`}
-        className="h-64 w-full rounded-2xl border border-line sm:h-80"
+        className="h-64 w-full rounded-lg border border-line sm:h-80"
       />
 
       {/* Description & Map Link */}
-      <section className="space-y-5 rounded-2xl border border-line bg-white p-6">
+      <section className="space-y-5 rounded-lg border border-line bg-white p-6">
         <p className="text-base leading-relaxed text-ink">
           {place.description}
         </p>
@@ -105,14 +105,14 @@ async function PlaceDetailContent({ params }: PlacePageProps) {
             href={place.map_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-2xl bg-ink-soft px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink"
+            className="inline-flex items-center gap-2 rounded-lg bg-ink-soft px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink"
           >
             <ExternalLink className="h-4 w-4" />
             <span>Open in Google Maps</span>
           </a>
           <Link
-            href={`/search?city=pune&q=${encodeURIComponent(place.area)}`}
-            className="inline-flex items-center gap-2 rounded-2xl border border-line bg-soft px-4 py-2.5 text-sm font-semibold text-ink hover:bg-soft"
+            href={`/search?city=${place.city_name.toLowerCase()}&q=${encodeURIComponent(place.area)}`}
+            className="inline-flex items-center gap-2 rounded-lg border border-line bg-soft px-4 py-2.5 text-sm font-semibold text-ink hover:bg-soft"
           >
             Find nearby rentals
           </Link>
@@ -150,9 +150,9 @@ export default function PlacePage({ params }: PlacePageProps) {
     <Suspense
       fallback={
         <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
-          <div className="h-8 w-48 animate-pulse rounded-2xl bg-line" />
-          <div className="h-72 animate-pulse rounded-2xl bg-line" />
-          <div className="h-40 animate-pulse rounded-2xl bg-line" />
+          <div className="h-8 w-48 animate-pulse rounded-lg bg-line" />
+          <div className="h-72 animate-pulse rounded-lg bg-line" />
+          <div className="h-40 animate-pulse rounded-lg bg-line" />
         </div>
       }
     >

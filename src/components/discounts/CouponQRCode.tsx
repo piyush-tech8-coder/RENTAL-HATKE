@@ -87,7 +87,7 @@ export function CouponQRCode({
           };
 
   return (
-    <div className="mt-4 rounded-2xl border border-line bg-white p-4">
+    <div className="mt-4 rounded-lg border border-line bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
         <div className="flex items-center gap-1.5 text-xs font-semibold text-ink">
           <QrCode className="h-4 w-4 text-emerald-700" />
@@ -102,7 +102,7 @@ export function CouponQRCode({
 
       <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row sm:items-start">
         {/* Scannable SVG QR Code */}
-        <div className="shrink-0 rounded-2xl border border-line bg-white p-2.5">
+        <div className="shrink-0 rounded-lg border border-line bg-white p-2.5">
           <svg
             viewBox={`0 0 ${viewBoxSize} ${viewBoxSize}`}
             className="h-32 w-32 sm:h-36 sm:w-36"
@@ -136,14 +136,14 @@ export function CouponQRCode({
         <div className="flex-1 space-y-2.5 text-center sm:text-left">
           <p className="text-xs font-medium text-ink-soft">{offerTitle}</p>
 
-          <div className="inline-flex items-center gap-2 rounded-2xl border border-dashed border-line bg-soft px-3 py-1.5">
+          <div className="inline-flex items-center gap-2 rounded-lg border border-dashed border-line bg-soft px-3 py-1.5">
             <code className="font-mono text-base font-semibold text-ink">
               {couponCode}
             </code>
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-1 rounded-xl bg-white px-2 py-1 text-[11px] font-semibold text-ink ring-1 ring-line hover:bg-soft"
+              className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 text-[11px] font-semibold text-ink ring-1 ring-line hover:bg-soft"
               aria-label="Copy coupon code"
             >
               {copied ? (

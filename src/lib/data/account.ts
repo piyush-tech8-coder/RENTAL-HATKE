@@ -48,7 +48,7 @@ export interface AccountCouponItem {
 
 export interface AccountDashboardData {
   supabaseReady: boolean;
-  user: { id: string; email: string | null } | null;
+  user: { id: string; email: string | null; phone: string | null } | null;
   savedListings: SavedListingItem[];
   priceAlerts: PriceAlertItem[];
   coupons: AccountCouponItem[];
@@ -290,7 +290,7 @@ export async function getAccountDashboardData(): Promise<AccountDashboardData> {
 
     return {
       supabaseReady: true,
-      user: { id: user.id, email: user.email ?? null },
+      user: { id: user.id, email: user.email ?? null, phone: user.phone || null },
       savedListings,
       priceAlerts,
       coupons,

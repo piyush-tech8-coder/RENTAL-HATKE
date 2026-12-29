@@ -14,7 +14,7 @@ export function ShopDiscountCard({ shop }: ShopDiscountCardProps) {
   const activeOffers = shop.offers.filter((o) => o.is_active);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition hover:border-brand">
+    <article className="flex flex-col overflow-hidden rounded-lg border border-line bg-white transition hover:border-brand">
       <GuideImage
         src={shop.image_url}
         alt={shop.name}
@@ -27,7 +27,7 @@ export function ShopDiscountCard({ shop }: ShopDiscountCardProps) {
         <div>
           <div className="flex items-start justify-between gap-2">
             <div>
-              <span className="rounded-xl bg-soft px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
+              <span className="rounded-md bg-soft px-2 py-0.5 text-[10px] font-semibold text-ink-soft">
                 {shop.shop_type}
               </span>
               <h3 className="mt-1 text-lg font-semibold text-ink">
@@ -42,7 +42,7 @@ export function ShopDiscountCard({ shop }: ShopDiscountCardProps) {
               href={shop.map_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 rounded-2xl border border-line bg-soft px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-soft"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-line bg-soft px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-soft"
               title="Open shop in Google Maps"
             >
               <span>Map</span>
@@ -58,7 +58,7 @@ export function ShopDiscountCard({ shop }: ShopDiscountCardProps) {
             {activeOffers.map((offer) => (
               <div
                 key={offer.id}
-                className="rounded-2xl border border-line bg-soft p-3"
+                className="rounded-lg border border-line bg-soft p-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-sm font-semibold text-ink">

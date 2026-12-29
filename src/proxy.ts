@@ -34,8 +34,18 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  // Trigger session refresh if an auth cookie is present.
-  await supabase.auth.getUser();
+  // Only signed-in visitors carry an auth cookie. Skipping everyone else avoids a Supabase
+  // round trip on every page view, which is a big part of slow page loads.
+  const hasAuthCookie = request.cookies
+    .getAll()
+    .some((c) => c.name.startsWith("sb-") && c.name.includes("auth-token"));
+  if (!hasAuthCookie) {
+    return response;
+  }
+
+  // getClaims() checks the session token locally when possible (no network call) and still
+  // refreshes the session cookie when it is about to expire.
+  await supabase.auth.getClaims();
 
   return response;
 }

@@ -63,7 +63,7 @@ export function FilterSidebar() {
         <select
           value={sort}
           onChange={(e) => updateParam("sort", e.target.value)}
-          className="h-10 w-full rounded-2xl border border-line bg-soft px-3 text-sm font-medium text-ink outline-none focus:border-brand focus:bg-white"
+          className="h-10 w-full rounded-lg border border-line bg-soft px-3 text-sm font-medium text-ink outline-none focus:border-brand focus:bg-white"
         >
           <option value="cheapest">Cheapest Total Price</option>
           <option value="savings">Highest Provider Savings</option>
@@ -80,7 +80,7 @@ export function FilterSidebar() {
         <select
           value={maxPrice}
           onChange={(e) => updateParam("maxPrice", e.target.value || null)}
-          className="h-10 w-full rounded-2xl border border-line bg-soft px-3 text-sm font-medium text-ink outline-none focus:border-brand focus:bg-white"
+          className="h-10 w-full rounded-lg border border-line bg-soft px-3 text-sm font-medium text-ink outline-none focus:border-brand focus:bg-white"
         >
           <option value="">Any price</option>
           <option value="600">Up to ₹600</option>
@@ -107,7 +107,7 @@ export function FilterSidebar() {
                 key={opt.label}
                 type="button"
                 onClick={() => updateParam("minRating", opt.value || null)}
-                className={`rounded-2xl border px-2.5 py-2 text-xs font-semibold transition ${
+                className={`rounded-lg border px-2.5 py-2 text-xs font-semibold transition ${
                   active
                     ? "border-brand bg-soft text-ink"
                     : "border-line bg-white text-ink hover:bg-soft"
@@ -128,7 +128,7 @@ export function FilterSidebar() {
         <select
           value={deposit}
           onChange={(e) => updateParam("deposit", e.target.value)}
-          className="h-10 w-full rounded-2xl border border-line bg-soft px-3 text-sm font-medium text-ink outline-none focus:border-brand focus:bg-white"
+          className="h-10 w-full rounded-lg border border-line bg-soft px-3 text-sm font-medium text-ink outline-none focus:border-brand focus:bg-white"
         >
           <option value="any">Any deposit</option>
           <option value="zero">Zero deposit (₹0)</option>
@@ -137,7 +137,7 @@ export function FilterSidebar() {
       </div>
 
       {/* Free Cancellation */}
-      <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-line bg-soft px-3.5 py-2.5">
+      <label className="flex cursor-pointer items-center justify-between rounded-lg border border-line bg-soft px-3.5 py-2.5">
         <span className="text-sm font-medium text-ink">
           Free cancellation only
         </span>
@@ -155,7 +155,7 @@ export function FilterSidebar() {
         <button
           type="button"
           onClick={resetFilters}
-          className="flex w-full items-center justify-center gap-1.5 rounded-2xl border border-line px-3 py-2 text-xs font-semibold text-ink hover:bg-soft"
+          className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-line px-3 py-2 text-xs font-semibold text-ink hover:bg-soft"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Reset filters & sort
@@ -170,7 +170,7 @@ export function FilterSidebar() {
       <button
         type="button"
         onClick={() => setMobileOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between rounded-2xl border border-line bg-white px-4 py-3 text-sm font-semibold text-ink lg:hidden"
+        className="flex w-full items-center justify-between rounded-lg border border-line bg-white px-4 py-3 text-sm font-semibold text-ink lg:hidden"
       >
         <span className="flex items-center gap-2">
           <SlidersHorizontal className="h-4 w-4 text-ink" />
@@ -183,13 +183,13 @@ export function FilterSidebar() {
 
       {/* Mobile collapsible panel */}
       {mobileOpen && (
-        <div className="rounded-2xl border border-line bg-white p-4 lg:hidden">
+        <div className="rounded-lg border border-line bg-white p-4 lg:hidden">
           {controls}
         </div>
       )}
 
       {/* Desktop persistent sidebar */}
-      <div className="hidden rounded-2xl border border-line bg-white p-5 lg:block">
+      <div className="hidden rounded-lg border border-line bg-white p-5 lg:block">
         <div className="mb-4 flex items-center gap-2 border-b border-line pb-3">
           <SlidersHorizontal className="h-4 w-4 text-ink" />
           <h2 className="text-sm font-semibold text-ink">Filters & Sort</h2>

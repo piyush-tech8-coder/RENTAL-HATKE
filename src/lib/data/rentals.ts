@@ -104,8 +104,8 @@ function buildFallbackComparisons(): ListingComparison[] {
       categoryName: category.name,
       categorySlug: category.slug,
       unitLabel: category.unit_label,
-      cityName: "Pune",
-      citySlug: "pune",
+      cityName: FALLBACK_CITIES.find((c) => c.slug === (item.citySlug ?? "pune"))?.name ?? "Pune",
+      citySlug: item.citySlug ?? "pune",
       quotes,
     });
   });
